@@ -1,0 +1,5 @@
+StyleMate AI запущен.
+Откройте сайт: http://127.0.0.1:5000
+Чтобы остановить приложение, закройте это окно или нажмите Ctrl+C.
+ * Serving Flask app 'app'
+ * Debug mode: off

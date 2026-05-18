@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}StyleMate AI - маркетплейс одежды{% endblock %}
+
+{% block content %}
+<section class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80');">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <p class="eyebrow">Одежда на каждый день</p>
+        <h1>Подберите образ, который работает на ваш стиль</h1>
+        <p class="hero-text">Каталог одежды, корзина, быстрый заказ и AI-консультант, который помогает выбрать сезон, размер и направление образа.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" href="{{ url_for('catalog') }}">Перейти в каталог</a>
+            <button class="btn btn-outline-light btn-lg" type="button" data-chat-open>Спросить AI</button>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Категории</p>
+            <h2>Выберите направление</h2>
+        </div>
+        <div class="category-grid">
+            {% for category in categories %}
+                <a class="category-tile" href="{{ url_for('catalog', category=category) }}">{{ category }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block muted-section">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Популярное</p>
+            <h2>Товары для быстрого старта</h2>
+        </div>
+        <div class="row g-4">
+            {% for product in popular_products %}
+                <div class="col-sm-6 col-lg-4">
+                    <article class="product-card">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                            <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                        </a>
+                        <div class="product-body">
+                            <div class="d-flex justify-content-between gap-3">
+                                <span class="product-category">{{ product.category }}</span>
+                                <span class="product-price">{{ product.price|money }}</span>
+                            </div>
+                            <h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+                            <p>{{ product.description[:95] }}{% if product.description|length > 95 %}...{% endif %}</p>
+                            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+                                <button class="btn btn-dark w-100" type="submit">Добавить в корзину</button>
+                            </form>
+                        </div>
+                    </article>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="info-band">
+            <div>
+                <p class="eyebrow">Учебный MVP</p>
+                <h2>Маркетплейс с понятной логикой и живыми сценариями</h2>
+            </div>
+            <p class="mb-0">Проект объединяет каталог, авторизацию, корзину, оформление заказа, админ-панель и demo-бота для рекомендаций по одежде.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет - StyleMate AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Личный кабинет</p>
+        <h1>{{ current_user.username }}</h1>
+        <p>{{ current_user.email }}</p>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="profile-grid">
+            <aside class="profile-panel">
+                <h2>Данные пользователя</h2>
+                <p><strong>Имя:</strong> {{ current_user.username }}</p>
+                <p><strong>Email:</strong> {{ current_user.email }}</p>
+                <p><strong>Роль:</strong> {% if current_user.is_admin %}Администратор{% else %}Покупатель{% endif %}</p>
+                {% if current_user.is_admin %}
+                    <a class="btn btn-dark w-100" href="{{ url_for('admin_dashboard') }}">Открыть админ-панель</a>
+                {% endif %}
+            </aside>
+            <div>
+                <div class="section-heading compact">
+                    <p class="eyebrow">История</p>
+                    <h2>Оформленные заказы</h2>
+                </div>
+                {% if orders %}
+                    <div class="orders-list">
+                        {% for order in orders %}
+                            <article class="order-item">
+                                <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                                    <div>
+                                        <h3>Заказ №{{ order.id }}</h3>
+                                        <p>{{ order.created_at.strftime("%d.%m.%Y %H:%M") }}</p>
+                                    </div>
+                                    <strong>{{ order.total_price|money }}</strong>
+                                </div>
+                                <p><strong>Доставка:</strong> {{ order.address }}</p>
+                                <div class="order-products">
+                                    {% for item in order.items %}
+                                        <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                                    {% endfor %}
+                                </div>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state small-empty">
+                        <h3>Заказов пока нет</h3>
+                        <p>Когда вы оформите покупку, она появится здесь.</p>
+                        <a class="btn btn-accent" href="{{ url_for('catalog') }}">Перейти в каталог</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

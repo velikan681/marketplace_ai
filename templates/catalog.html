@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог - StyleMate AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Каталог</p>
+        <h1>Одежда, обувь и аксессуары</h1>
+        <p>Фильтруйте товары по категории, цене и размеру, а AI-консультант поможет сузить выбор.</p>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <form class="filters-panel" method="get">
+                    <h2>Фильтры</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="search">Поиск</label>
+                        <input class="form-control" type="text" id="search" name="search" value="{{ selected.search }}" placeholder="Куртка, платье, обувь">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="category">Категория</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="">Все категории</option>
+                            {% for category in categories %}
+                                <option value="{{ category }}" {% if selected.category == category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="size">Размер</label>
+                        <select class="form-select" id="size" name="size">
+                            <option value="">Любой размер</option>
+                            {% for size in sizes %}
+                                <option value="{{ size }}" {% if selected.size == size %}selected{% endif %}>{{ size }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label" for="min_price">От</label>
+                            <input class="form-control" type="number" min="0" id="min_price" name="min_price" value="{{ selected.min_price }}">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="max_price">До</label>
+                            <input class="form-control" type="number" min="0" id="max_price" name="max_price" value="{{ selected.max_price }}">
+                        </div>
+                    </div>
+                    <button class="btn btn-accent w-100 mt-3" type="submit">Применить</button>
+                    <a class="btn btn-outline-dark w-100 mt-2" href="{{ url_for('catalog') }}">Сбросить</a>
+                </form>
+            </div>
+            <div class="col-lg-9">
+                {% if products %}
+                    <div class="row g-4">
+                        {% for product in products %}
+                            <div class="col-sm-6 col-xl-4">
+                                <article class="product-card">
+                                    <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                                        <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                                    </a>
+                                    <div class="product-body">
+                                        <div class="d-flex justify-content-between gap-3">
+                                            <span class="product-category">{{ product.category }}</span>
+                                            <span class="product-price">{{ product.price|money }}</span>
+                                        </div>
+                                        <h2><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+                                        <p>{{ product.description[:90] }}{% if product.description|length > 90 %}...{% endif %}</p>
+                                        <div class="size-row">Размеры: {{ product.size }}</div>
+                                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post">
+                                            <button class="btn btn-dark w-100" type="submit">Добавить в корзину</button>
+                                        </form>
+                                    </div>
+                                </article>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <h2>Ничего не найдено</h2>
+                        <p>Попробуйте изменить фильтры или спросите AI-консультанта, что можно подобрать под ваш запрос.</p>
+                        <button class="btn btn-accent" type="button" data-chat-open>Спросить AI</button>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

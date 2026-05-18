@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина - StyleMate AI{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Корзина</p>
+        <h1>Ваши товары</h1>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        {% if items %}
+            <div class="cart-layout">
+                <div class="cart-list">
+                    {% for item in items %}
+                        <article class="cart-item">
+                            <img src="{{ item.product.image }}" alt="{{ item.product.name }}">
+                            <div class="cart-item-info">
+                                <span class="product-category">{{ item.product.category }}</span>
+                                <h2><a href="{{ url_for('product_detail', product_id=item.product.id) }}">{{ item.product.name }}</a></h2>
+                                <p>Размеры: {{ item.product.size }}</p>
+                                <strong>{{ item.product.price|money }}</strong>
+                            </div>
+                            <div class="cart-actions">
+                                <form action="{{ url_for('update_cart_item', item_id=item.id) }}" method="post" class="quantity-form">
+                                    <input class="form-control" type="number" min="1" max="20" name="quantity" value="{{ item.quantity }}">
+                                    <button class="btn btn-outline-dark" type="submit">Обновить</button>
+                                </form>
+                                <form action="{{ url_for('remove_cart_item', item_id=item.id) }}" method="post">
+                                    <button class="btn btn-link danger-link" type="submit">Удалить</button>
+                                </form>
+                                <div class="subtotal">{{ item.subtotal|money }}</div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                <aside class="summary-panel">
+                    <h2>Итого</h2>
+                    <div class="summary-line">
+                        <span>Товары</span>
+                        <strong>{{ total|money }}</strong>
+                    </div>
+                    <p>Доставка уточняется после подтверждения заказа.</p>
+                    <a class="btn btn-accent w-100" href="{{ url_for('checkout') }}">Оформить заказ</a>
+                </aside>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h2>Корзина пуста</h2>
+                <p>Добавьте товары из каталога, чтобы оформить первый заказ.</p>
+                <a class="btn btn-accent" href="{{ url_for('catalog') }}">Перейти в каталог</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
